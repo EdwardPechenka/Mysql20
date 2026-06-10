@@ -217,15 +217,12 @@ foreach ($databases as $db_name => $schema_sql) {
 
         $sql_content = file_get_contents($dump_path);
 
-        // Повне видалення коментарів MySQL
         $sql_content = preg_replace('!/\*.*?\*/!s', '', $sql_content);
         $sql_content = preg_replace('/^--.*$/m', '', $sql_content);
         $sql_content = preg_replace('/^#.*$/m', '', $sql_content);
 
-        // Заміна гігантських HEX для обкладинки ресурсу в бібліотеці
         $sql_content = preg_replace('/0x([0-9a-fA-F]{10,})/i', "X'$1'", $sql_content);
 
-        // Фікс для сумісності інсертів Варіанта 5 з оригінальним дампом (прибираємо наслідки минулих замін)
         if ($db_name === 'lb_pdo_goods.sqlite') {
             $sql_content = str_replace(['`vendors`', '`ID_Vendors`'], ['`vendor`', '`ID_Vendor`'], $sql_content);
         }

@@ -6,7 +6,6 @@ echo "<body style='font-family:sans-serif; margin:30px; background:#f8f9fa;'>";
 if ($type == '1') {
     $p_id = $_GET['project_id'] ?? '';
     $date = $_GET['task_date'] ?? '';
-    // Оскільки в worker немає поля name, виводимо ID працівника та опис роботи
     $stmt = $db->prepare("SELECT wk.FID_WORKER as Worker_ID, wk.description, wk.time_start, wk.time_end FROM work wk 
                           WHERE wk.FID_PROJECTS = ? AND wk.date = ?");
     $stmt->execute([$p_id, $date]);

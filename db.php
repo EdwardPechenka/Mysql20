@@ -4,10 +4,8 @@ $opt = [
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ];
 
-// Автоматически определяем имя текущего вызываемого скрипта
 $current_script = basename($_SERVER['SCRIPT_NAME']);
 
-// Карта соответствия скриптов-обработчиков и их баз данных SQLite
 $db_map = [
     'get_library.php'             => 'lb_pdo_library.sqlite',
     'get_group_schedule.php'      => 'database.sqlite',
@@ -21,15 +19,12 @@ $db_map = [
     'get_netstat.php'             => 'lb_pdo_netstat.sqlite',
 ];
 
-// Если скрипт есть в карте, берем его базу, иначе по умолчанию берем расписание
 $db_file = isset($db_map[$current_script]) ? $db_map[$current_script] : 'database.sqlite';
 $db_path = __DIR__ . '/' . $db_file;
 
 try {
-    // Инициализируем PDO подключение
     $pdo = new PDO("sqlite:$db_path", null, null, $opt);
     
-    // Дублируем в переменную $db, так как в некоторых файлах используется $db, а в некоторых $pdo
     $db = $pdo; 
 } catch (\PDOException $e) {
     throw new \PDOException($e->getMessage(), (int)$e->getCode());

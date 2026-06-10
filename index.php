@@ -3,13 +3,11 @@ ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
-// Если хотя бы одной базы нет, сначала запускаем миграцию
 if (!file_exists(__DIR__ . '/database.sqlite') || !file_exists(__DIR__ . '/iteh2lb1var4.sqlite')) {
     include 'migrate_all.php';
     exit();
 }
 
-// Подключаем все СУБД для выпадающих списков
 try {
     $db0 = new PDO("sqlite:" . __DIR__ . "/lb_pdo_library.sqlite", null, null, [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     $db1 = new PDO("sqlite:" . __DIR__ . "/database.sqlite", null, null, [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
@@ -43,7 +41,7 @@ try {
 </head>
 <body>
 
-    <h1>Глобальна панель вибору варіантів баз даних (SQLite)</h1>
+    <h1>Глобальна панель вибору варіантів баз даних</h1>
     
     <div class="grid-container">
 
